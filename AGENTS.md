@@ -10,7 +10,8 @@ Communiquer en français ; conserver les identifiants de code en anglais.
 - Un dépôt : `backend/`, `frontend/`, `docs/`, `.github/`.
 - Présent sur cette branche : socle Python/Django/DRF, accueil Angular/TypeScript et tests.
 - Cible validée : Django + Django REST Framework (DRF) + PostgreSQL ; voir `docs/decisions.md`.
-  PostgreSQL et les modèles métier ne sont pas encore implémentés ; SQLite sert au socle local.
+  SQLite est le mode local par défaut. PostgreSQL est sélectionnable pour le développement et la CI.
+  Les modèles métier restent à développer.
   Ne pas prolonger l'ancienne orientation SQLAlchemy/Alembic.
 - Frontend Angular responsive pour les rôles Agent et Responsable à développer.
   La PWA et le hors connexion ciblé restent futurs ; consulter `docs/project.md`.

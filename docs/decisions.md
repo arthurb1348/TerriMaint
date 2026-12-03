@@ -1,5 +1,19 @@
 # Décisions techniques et métier
 
+## 2026-12-03 — PostgreSQL en développement et en CI (#38)
+
+Conserver SQLite pour le démarrage sans configuration. La sélection explicite de PostgreSQL
+exige les cinq paramètres de connexion. Psycopg 3 avec l’extra binaire facilite l’installation
+sur Windows et Linux sans compilateur ni installation système de libpq sur les plateformes
+CPython du projet. Les dépendances sont verrouillées par uv. PostgreSQL 17 utilise un volume
+nommé monté sur `/var/lib/postgresql/data`. Seule la boucle locale publie le port.
+Le job Backend démarre le même Compose que le développeur et interroge réellement la base.
+Le point de contrôle de santé continue de répondre même si la base est indisponible.
+
+Sources : [Django 6.1 et PostgreSQL](https://docs.djangoproject.com/en/6.1/ref/databases/#postgresql-notes),
+[installation de Psycopg](https://www.psycopg.org/psycopg3/docs/basic/install.html)
+et [image officielle PostgreSQL](https://hub.docker.com/_/postgres).
+
 ## 2026-11-13 — Finitions de la démonstration (#48, en revue)
 
 Conserver un seul retour contextuel en haut de la déclaration et de sa vérification,

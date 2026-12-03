@@ -1,5 +1,13 @@
 # Bilan du projet TerriMaint
 
+## Développement du MVP connecté — #38
+
+La branche de tâche part de `feat/mvp-connecte` synchronisée avec `main` à `946ae34`.
+La configuration PostgreSQL, le service Compose et le contrôle SQL sont proposés en revue
+vers la branche d’intégration. La mise en service sur `main` reste une étape distincte.
+Le frontend utilise encore les données en mémoire. Les services Compose Angular et Django
+relèvent de #113 ; les modèles métier et les droits des utilisateurs viendront ensuite.
+
 ## État courant vérifié — 13 novembre 2026, préparation #48
 
 Dernier `origin/main` vérifié : **`5ae809590cbb9e56a96eafd606df65ddee07ab4f`**, fusion
