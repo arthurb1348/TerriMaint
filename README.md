@@ -18,8 +18,8 @@ et les intentions documentées, avec leurs sources. GitHub constitue la source d
 Socle initial : API Django/DRF minimale, tests HTTP, Ruff, dépendances gérées par uv,
 CI GitHub Actions, modèles d'issues et de pull requests, consignes Codex et configuration VS Code.
 Le frontend Angular strict et standalone fournit un accueil responsive avec l'état de l'API.
-Le socle utilise Django + Django REST Framework ; PostgreSQL et les fonctions métier
-restent à développer par petites tâches. La PWA et le hors connexion
+Le socle utilise Django et Django REST Framework. La configuration de cette branche permet
+de choisir SQLite ou PostgreSQL. Les fonctions métier côté serveur restent à développer. La PWA et le hors connexion
 ciblé ne sont pas encore implémentés. Voir les [décisions techniques](docs/decisions.md).
 L'endpoint de santé vérifie que l'API répond ; il ne vérifie pas de base de données.
 
@@ -66,6 +66,43 @@ Ce serveur de développement ne définit pas un déploiement de production.
 Les anciennes routes FastAPI `/openapi.json`, `/docs` et `/redoc` renvoient désormais 404.
 Aucun consommateur n'a été identifié dans le dépôt ; aucun schéma ou UI de remplacement
 n'est ajouté. Les détails et différences HTTP sont dans le [guide du code](docs/code-guide.md).
+
+## Démarrer avec PostgreSQL en développement
+
+Depuis la racine, avec Docker Compose v2 et uv, créer le fichier local **s’il n’existe pas encore**.
+Sous PowerShell : `if (!(Test-Path .env)) { Copy-Item .env.example .env }`.
+Sous Linux ou macOS : `test -f .env || cp .env.example .env`.
+Si un fichier existe déjà, y reporter les variables PostgreSQL de [.env.example](.env.example).
+Les identifiants fournis servent uniquement au développement local.
+
+Les commandes suivantes fonctionnent dans les deux terminaux :
+
+```sh
+docker compose config --quiet
+docker compose up -d --wait db
+uv sync --locked
+uv run --env-file .env --locked python backend/manage.py shell -c "from django.db import connection; c = connection.cursor(); c.execute('SELECT current_database(), version()'); print(c.fetchone()); c.close()"
+uv run --env-file .env --locked python backend/manage.py migrate
+uv run --env-file .env --locked python backend/manage.py runserver
+```
+
+La requête affiche `terrimaint` et la version du serveur PostgreSQL. À ce stade, Django
+peut indiquer qu'il n'y a aucune migration à appliquer. Le service `db` publie sur
+`127.0.0.1:5432`. Si ce port est occupé, changer `POSTGRES_PORT` dans `.env`
+puis relancer Compose. Le port interne du conteneur reste 5432.
+
+Compose lit `.env` pour configurer le conteneur. L’option `uv run --env-file .env`
+fournit ces variables au processus Django lancé **sur le poste**. Une variable déjà
+exportée dans le terminal prime sur le fichier. Sans sélection de moteur, Django utilise
+SQLite. Si PostgreSQL est déjà installé, utiliser une base dédiée avec son propriétaire,
+adapter les cinq variables `POSTGRES_*` et exécuter directement les commandes uv.
+Pour pytest, ce rôle de développement doit pouvoir créer une base de test (`CREATEDB`).
+
+`docker compose down` arrête le service et conserve le volume nommé. Reprendre avec
+`docker compose up -d --wait db`. Les identifiants de l’image PostgreSQL initialisent
+un volume neuf ; changer le mot de passe dans le fichier ne modifie pas un rôle déjà créé.
+Pour exécuter les tests sur PostgreSQL : `uv run --env-file .env --locked pytest`.
+La route de santé reste un contrôle HTTP indépendant du SQL.
 
 ## Démarrer le frontend
 

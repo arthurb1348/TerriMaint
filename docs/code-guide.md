@@ -1072,7 +1072,7 @@ Questions de compréhension :
 | --- | --- |
 | `backend/src/terrimaint_api/__init__.py` | Déclare le paquet, sans démarrer de serveur. |
 | `backend/manage.py` | Lance les commandes Django ; le paquet est installé par uv, sans manipulation de sys.path. |
-| `backend/src/terrimaint_api/settings.py` | Configuration commune : environnement, hôtes, middleware, SQLite et DRF. |
+| `backend/src/terrimaint_api/settings.py` | Configuration commune : environnement, hôtes, middleware, choix de base et DRF. |
 | `backend/src/terrimaint_api/urls.py` | Inclut les routes de santé sous `/api/v1/`. |
 | `backend/src/terrimaint_api/health/` | Application sans modèle : route exacte `health`, vue GET publique et JSON constant. |
 | `backend/src/terrimaint_api/wsgi.py`, `asgi.py` | Entrées standard pour des serveurs Django futurs ; aucun serveur de production imposé. |
@@ -1093,9 +1093,15 @@ non vide est obligatoire. Ne pas utiliser la clé publique de développement ail
 `DJANGO_ALLOWED_HOSTS` sépare les hôtes par des virgules, sans schéma ni port ;
 les valeurs locales par défaut conviennent au proxy. `.env.example` documente ces variables,
 mais n'est pas chargé automatiquement : le processus doit les recevoir de son environnement.
-La configuration SQLite pointe vers `backend/db.sqlite3`, ignoré par Git ; aucun schéma
-ni stockage métier n'est créé. Pour PostgreSQL, modifier `DATABASES` et ajouter pilote,
-variables, migrations et tests dans une tâche dédiée.
+La fonction `database_settings` dans `backend/src/terrimaint_api/database.py` sélectionne
+SQLite par défaut (`backend/db.sqlite3`) ou PostgreSQL lorsque `DJANGO_DB_ENGINE=postgresql`.
+Elle nomme la variable à corriger si un paramètre requis manque ou si le port est invalide.
+`backend/tests/test_database.py` vérifie le moteur actif puis exécute une requête SQL sur
+la base isolée de pytest-django. En mode PostgreSQL, le nom renvoyé par le serveur doit
+correspondre à celui de cette base de test. La commande de vérification du
+[README](../README.md#démarrer-avec-postgresql-en-développement) interroge la base de développement.
+Le job Backend exécute lint et format une fois, la suite SQLite puis les tests avec le
+même `compose.yaml` PostgreSQL que sur le poste.
 
 ### Différences assumées avec FastAPI
 

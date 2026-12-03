@@ -72,8 +72,18 @@ jobs:
         run: uv python install
       - name: Installer les dépendances verrouillées
         run: uv sync --locked
-      - name: Vérifier le backend
+      - name: Vérifier le backend avec SQLite
         run: uv run --locked python scripts/check.py
+
+      - name: Démarrer PostgreSQL avec le Compose de développement
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          docker compose up --wait db
+      - name: Exécuter les tests avec PostgreSQL
+        env:
+          DJANGO_DB_ENGINE: postgresql
+        run: uv run --env-file .env --locked pytest
 
   frontend:
     # Backend et Frontend sont obligatoires dans le ruleset actif de main.
