@@ -16,8 +16,7 @@ responsive utilisable sur mobile et sur ordinateur ; le rôle ne détermine pas 
 
 ## Priorité validée pour l'oral de décembre 2026
 
-La base vérifiée le 13 novembre 2026 est `5ae8095`, après fusion de la
-[PR #108](https://github.com/arthurb1348/terrimaint/pull/108). Les parcours de démonstration
+Les parcours de démonstration
 Agent et Responsable partagent leurs signalements et interventions en mémoire dans l’onglet :
 identification QR/manuelle, fiches Matériel, déclaration avec matériel ou lieu écrit,
 photos/GPS/audio facultatifs, programmation, consultation de l’agent affecté, fin
@@ -25,14 +24,14 @@ d’intervention et clôture Responsable. Les accueils, les compteurs et la page
 lisent ce même état. Le pied de page donne accès à Confidentialité dans les deux espaces.
 
 Les PR fusionnées et leurs limites sont recensées en tête du [bilan](project-status.md).
-La dernière passe [#48](https://github.com/arthurb1348/terrimaint/issues/48) est **en revue** :
-retours et confirmations, tableaux, logo Responsable PC, validations transversales et
-[guide de démonstration de six minutes](demo-oral.md). Les essais automatisés ne remplacent
-ni la relecture d’Arthur ni les contrôles sur appareil réel et avec lecteur d’écran.
-Les parcours restent locaux et fictifs ; recharger rétablit les exemples initiaux.
-PostgreSQL ([#38](https://github.com/arthurb1348/terrimaint/issues/38)) est **différé** et ne
-bloque pas ces écrans. La cible Django/DRF/PostgreSQL est conservée ; cette priorité ne
-constitue pas une annonce de parcours métier connecté ou de livraison en production.
+La [PR #109](https://github.com/arthurb1348/TerriMaint/pull/109) a stabilisé les retours,
+confirmations et tableaux. Le [guide de démonstration](demo-oral.md) décrit le parcours
+de référence. Les contrôles sur appareil réel et avec lecteur d’écran restent à documenter
+séparément des tests automatisés.
+
+La [PR #129](https://github.com/arthurb1348/TerriMaint/pull/129) prépare PostgreSQL
+sur une branche d’intégration. Les données métier de la démo restent fictives et
+locales à l’onglet. Un rechargement rétablit les exemples.
 
 ## Périmètre prévu du MVP
 
@@ -59,7 +58,7 @@ Les actions de gestion qui exigent des données actualisées seront définies au
 - Cible backend : Python, Django + Django REST Framework et PostgreSQL ; ORM et migrations Django.
 - Frontend : Angular et TypeScript déjà présents ; PWA à développer ultérieurement.
 - Socle de cette branche : Django/DRF et pytest, configuration SQLite locale, sans modèles
-  ni fonctions métier. PostgreSQL reste la cible de persistance, différée après cette priorité frontend.
+  ni fonctions métier. PostgreSQL reste la cible de persistance, en préparation sur une branche distincte.
 - Tests et sécurité dès la conception : critères, risques, permissions et cas de refus
   à définir pour chaque incrément, selon le [workflow](workflow.md).
 - Qualité : Ruff, Git/GitHub et CI ; conteneurisation et déploiement introduits progressivement.
