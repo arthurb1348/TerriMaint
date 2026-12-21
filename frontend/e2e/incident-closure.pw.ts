@@ -21,8 +21,10 @@ test('Clôturer après avoir terminé l’intervention conserve les statuts et b
   await expect(confirmation).toHaveCount(0);
   await expect(close).toBeFocused();
   await expect(main.locator('.metadata .badge')).toHaveText(['Haute', 'En cours']);
+  // Les deux menus ont des liens homonymes. Attendre la vue cible avant le clic suivant.
   await page.locator('.space-menu summary').click();
   await page.getByRole('link', { name: 'Espace Agent', exact: true }).click();
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText('Accueil');
   await page.locator('nav').getByRole('link', { name: 'Interventions', exact: true }).click();
   await main.locator('tbody tr').filter({ hasText: 'INT-2026-035' }).getByRole('link').click();
   await expect(main.locator('.metadata .badge')).toHaveText('En cours');
@@ -30,6 +32,7 @@ test('Clôturer après avoir terminé l’intervention conserve les statuts et b
   await expect(main.locator('.metadata .badge')).toHaveText('Terminée');
   await page.locator('.space-menu summary').click();
   await page.getByRole('link', { name: 'Espace Responsable', exact: true }).click();
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText('Tableau de bord');
   if (page.viewportSize()!.width <= 760)
     await page.getByRole('button', { name: 'Ouvrir la navigation', exact: true }).click();
   await page.locator('nav').getByRole('link', { name: 'Signalements', exact: true }).click();
@@ -77,6 +80,7 @@ test('Clôturer après avoir terminé l’intervention conserve les statuts et b
   ).toHaveText('Terminée');
   await page.locator('.space-menu summary').click();
   await page.getByRole('link', { name: 'Espace Agent', exact: true }).click();
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText('Accueil');
   if (page.viewportSize()!.width <= 760)
     await page.locator('nav').getByRole('button', { name: /^Plus/ }).click();
   await page.locator('nav').getByRole('link', { name: 'Signalements', exact: true }).click();
