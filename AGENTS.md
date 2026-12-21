@@ -8,17 +8,18 @@ Arthur décide du produit, relit et doit pouvoir expliquer le code à l'oral.
 Communiquer en français ; conserver les identifiants de code en anglais.
 
 - Un dépôt : `backend/`, `frontend/`, `docs/`, `.github/`.
-- Présent sur cette branche : socle Python/Django/DRF, accueil Angular/TypeScript et tests.
+- Présent sur cette branche : socle Python/Django/DRF, parcours Angular/TypeScript et tests.
 - Cible validée : Django + Django REST Framework (DRF) + PostgreSQL ; voir `docs/decisions.md`.
   PostgreSQL et les modèles métier ne sont pas encore implémentés ; SQLite sert au socle local.
   Ne pas prolonger l'ancienne orientation SQLAlchemy/Alembic.
-- Frontend Angular responsive pour les rôles Agent et Responsable à développer.
+- Frontend Angular responsive avec parcours Agent et Responsable en mémoire dans un onglet.
   La PWA et le hors connexion ciblé restent futurs ; consulter `docs/project.md`.
-- Référence UX prioritaire : les parcours de la page Prototype du fichier Figma TerriMaint
+- Conception initiale : les parcours de la page Prototype du fichier Figma TerriMaint
   [Agent (188:3)](https://www.figma.com/design/0DOu4j0TnWj5wOHKkzTTI8/TerriMaint?node-id=188-3) et
   [Responsable (188:6)](https://www.figma.com/design/0DOu4j0TnWj5wOHKkzTTI8/TerriMaint?node-id=188-6).
-  Ils prévalent sur les anciennes maquettes et bibliothèques, sous réserve des décisions
-  métier validées dans `docs/decisions.md`, qui priment en cas de contradiction.
+  Pour un écran existant, partir du parcours livré et respecter les décisions métier
+  et améliorations UX/accessibilité validées dans `docs/decisions.md`. Utiliser Figma
+  pour comparer l’intention initiale ou concevoir un nouveau parcours.
 - Implémenter seulement l'incrément demandé, sans abstraction spéculative ni refonte annexe.
   Consigner les décisions d'architecture durables dans `docs/decisions.md`.
 

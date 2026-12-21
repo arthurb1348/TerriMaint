@@ -1,10 +1,28 @@
 # Bilan du projet TerriMaint
 
-## État courant vérifié — 13 novembre 2026, préparation #48
+## État de la démonstration au 21 décembre 2026
 
-Dernier `origin/main` vérifié : **`5ae809590cbb9e56a96eafd606df65ddee07ab4f`**, fusion
-[#108](https://github.com/arthurb1348/terrimaint/pull/108). Git et GitHub concordent ;
-les étapes suivantes sont **intégrées**, et non plus en attente de la feuille de route :
+La [PR #109](https://github.com/arthurb1348/TerriMaint/pull/109) a intégré les finitions
+de l’issue #48 sur `main` le 16 novembre. Le [scénario guidé](demo-oral.md) suit une
+déclaration sur matériel puis montre la séparation entre fin de tâche et clôture.
+
+Sur le commit [c627e4a](https://github.com/arthurb1348/TerriMaint/commit/c627e4a635dd8a675c3df640c8ba6a58c23ba187),
+la [CI](https://github.com/arthurb1348/TerriMaint/actions/runs/50758865954) a validé
+476 tests Vitest dans 31 fichiers, 12 tests pytest et la publication du frontend.
+Les [deux lots Playwright](https://github.com/arthurb1348/TerriMaint/actions/runs/50758866018)
+ont chacun validé 334 cas Chromium avec santé HTTP simulée. La
+[revue de stabilisation](stabilization-review.md) précise les scénarios, les critères
+et les limites, notamment les essais sur appareil et avec lecteur d’écran.
+Ces résultats datés ne remplacent pas la vérification de chaque nouvelle PR.
+
+La [PR #129](https://github.com/arthurb1348/TerriMaint/pull/129), vers
+`feat/mvp-connecte`, prépare PostgreSQL 17 sous Compose et ses tests avec Django.
+La base ne participe pas aux parcours de la démo. Les espaces publics partagent un état
+limité à l’onglet. Recharger efface les créations et les modifications. L’API métier,
+la persistance, l’authentification, les droits par collectivité, les notifications et
+la synchronisation hors connexion restent à développer.
+
+## Parcours intégrés avant la stabilisation
 
 | Fonctionnalité intégrée | PR fusionnée |
 | --- | --- |
@@ -14,22 +32,7 @@ les étapes suivantes sont **intégrées**, et non plus en attente de la feuille
 | Carte #93, signalement sur lieu #94, intervention sur lieu #95 | [#99](https://github.com/arthurb1348/terrimaint/pull/99), [#100](https://github.com/arthurb1348/terrimaint/pull/100), [#102](https://github.com/arthurb1348/terrimaint/pull/102) |
 | Agents #96, Confidentialité #97, déclaration Responsable sur lieu #105, derniers signalements Agent #107 | [#103](https://github.com/arthurb1348/terrimaint/pull/103), [#104](https://github.com/arthurb1348/terrimaint/pull/104), [#106](https://github.com/arthurb1348/terrimaint/pull/106), [#108](https://github.com/arthurb1348/terrimaint/pull/108) |
 
-**En revue : #48**, sur une branche distincte : retour unique pendant la déclaration,
-confirmations à deux actions espacées, cellules de tableaux centrées verticalement,
-logo horizontal dans l’en-tête Responsable PC et libellés de barre Agent sans chevauchement
-à texte agrandi. Le [guide oral](demo-oral.md) prépare six
-minutes ; la [revue](stabilization-review.md) distingue preuves automatisées, simulations,
-diagnostic #33 et contrôles manuels restant à Arthur. Résultats et commits effectivement
-contrôlés sont dans la PR #48 ; aucune validation humaine n’est cochée.
-
-**Prévu / non présent :** PostgreSQL #38 différé, API et persistance métier,
-authentification, autorisations serveur et isolation des collectivités, notifications,
-synchronisation, PWA/hors connexion. Profil reste une page d’attente. La santé Django/DRF
-ne vérifie pas une base ; Firebase ne publie que le frontend. Créations et états ne sont
-partagés que dans le même onglet et disparaissent au rechargement/à la fermeture.
-
-Les notes ci-dessous conservent les bases et dates de chaque incrément ; les sections
-anciennes décrivent leur état **à cette date**, pas l’état courant résumé ci-dessus.
+Les entrées suivantes décrivent le projet à la date de chaque incrément.
 
 ## Derniers signalements sur l’accueil Agent — #107, intégrée par #108
 

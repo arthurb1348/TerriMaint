@@ -1,13 +1,16 @@
 # Décisions techniques et métier
 
-## 2026-11-13 — Finitions de la démonstration (#48, en revue)
+Chaque entrée décrit la décision à sa date. Pour les intégrations ultérieures,
+consulter le [bilan du projet](project-status.md).
+
+## 2026-11-13 — Finitions de la démonstration (#48, intégrées par la PR #109)
 
 Conserver un seul retour contextuel en haut de la déclaration et de sa vérification,
 en retirant Annuler de même destination et même effet. Les confirmations de déclaration
 et de programmation regroupent ouverture de la nouvelle fiche et retour à l’origine
 avec les actions flex existantes. Supprimer les répétitions sans supprimer les erreurs,
 les consignes utiles ou les confirmations. Les limites de mémoire restent expliquées
-dans le README, Confidentialité et le [guide oral de six minutes](demo-oral.md).
+dans le README, Confidentialité et le [guide de démonstration](demo-oral.md).
 
 À la demande explicite de #48, l’en-tête Responsable présente le logo horizontal aussi
 sur ordinateur, en plus de la marque de sidebar. Cette adaptation remplace le choix de
