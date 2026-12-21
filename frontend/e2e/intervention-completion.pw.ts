@@ -48,9 +48,11 @@ test('Terminer une intervention partage le statut sans clore le signalement', as
   await expect(main.locator('tbody')).toContainText('INT-2026-035');
   await page.locator('.space-menu summary').click();
   await page.getByRole('link', { name: 'Espace Agent', exact: true }).click();
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText('Accueil');
   await expect(main.locator('.preview-list')).not.toContainText('Vérification du plateau de coupe');
   await page.locator('.space-menu summary').click();
   await page.getByRole('link', { name: 'Espace Responsable', exact: true }).click();
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText('Tableau de bord');
   if (page.viewportSize()!.width <= 760)
     await page.getByRole('button', { name: 'Ouvrir la navigation', exact: true }).click();
   await page.locator('nav').getByRole('link', { name: 'Interventions', exact: true }).click();
