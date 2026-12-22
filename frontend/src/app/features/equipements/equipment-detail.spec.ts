@@ -200,6 +200,7 @@ describe('Fiche de matériel de démonstration', () => {
       const data = TestBed.inject(DemoData);
       await harness.navigateByUrl(`/${space}/equipements/EQ-OUT-0001`, EquipmentDetail);
       const incident = data.createIncident({
+        space: 'agent',
         equipmentId: 'EQ-OUT-0001',
         title: 'Nouveau signalement',
         description: '',

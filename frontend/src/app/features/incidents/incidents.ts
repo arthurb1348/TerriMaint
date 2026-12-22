@@ -21,6 +21,8 @@ import {
 export class Incidents {
   private readonly data = inject(DemoData);
   private readonly route = inject(ActivatedRoute);
+  protected readonly isResponsible =
+    this.route.snapshot.routeConfig?.path?.startsWith('responsable/');
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
   private readonly queryParams = toSignal(this.route.queryParamMap, {

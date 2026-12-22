@@ -84,6 +84,9 @@
                 <span class="reference">{{ row.incident.id }}</span>
                 {{ row.incident.title }}
               </a>
+              @if (isResponsible) {
+                <span class="reference">Signalé par {{ row.incident.reportedBy }}</span>
+              }
             </th>
             <td role="cell">
               <span class="cell-label" aria-hidden="true">{{

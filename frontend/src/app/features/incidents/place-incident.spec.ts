@@ -112,6 +112,7 @@ describe('Signalement sans équipement', () => {
     const created = data.incidents().at(-1)!;
     expect(created.equipmentId).toBeUndefined();
     expect(created.status).toBe('open');
+    expect(created.reportedBy).toBe('Camille Durand');
     expect(content().querySelector('.return-link')?.getAttribute('href')).toBe('/agent/incidents');
     await click('Voir le signalement');
     expect(content().querySelector('.place-summary')?.textContent).toContain(created.place);
@@ -136,6 +137,7 @@ describe('Signalement sans équipement', () => {
     await click('Clôturer le signalement');
     await click('Clôturer le signalement');
     expect(data.getIncident(created.id)?.status).toBe('closed');
+    expect(content().querySelector('.metadata')?.textContent).toContain('Camille Durand');
     expect(content().querySelector('.metadata')?.textContent).toContain('Clôturé');
     await harness.navigateByUrl(
       `/responsable/interventions/nouvelle/${created.id}`,

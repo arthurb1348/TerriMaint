@@ -150,6 +150,7 @@ describe('Carte de la fiche partagée', () => {
     async (space) => {
       const data = TestBed.inject(DemoData);
       const created = data.createIncident({
+        space: 'agent',
         equipmentId: 'EQ-OUT-0001',
         title: 'Autre position',
         description: '',

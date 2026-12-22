@@ -1,3 +1,4 @@
+import { DEMO_AGENTS } from '../interventions/agents-demo';
 import { Incident } from './incident';
 
 // Amorçage immuable de DemoData : les créations en mémoire ne modifient pas ces exemples.
@@ -5,6 +6,7 @@ import { Incident } from './incident';
 export const DEMO_INCIDENTS: readonly Incident[] = [
   {
     id: 'INC-2026-045',
+    reportedBy: DEMO_AGENTS[0].name,
     // Point fictif fixe pour la revue de la carte ; aucune position de téléphone réelle.
     coordinates: { latitude: 48.25, longitude: -1.5, accuracy: 12 },
     title: 'Moteur qui cale à l’accélération',
@@ -16,6 +18,7 @@ export const DEMO_INCIDENTS: readonly Incident[] = [
   },
   {
     id: 'INC-2026-046',
+    reportedBy: DEMO_AGENTS[1].name,
     title: 'Bruit au freinage du fourgon de voirie',
     description: 'Un bruit métallique est audible au freinage, notamment à faible vitesse.',
     equipmentId: 'EQ-VEH-0042',
@@ -26,6 +29,7 @@ export const DEMO_INCIDENTS: readonly Incident[] = [
   },
   {
     id: 'INC-2026-047',
+    reportedBy: DEMO_AGENTS[2].name,
     photos: [{ src: '/images/demo/heating-controls.webp', alt: 'Exemple fictif : commandes du chauffage' }, { src: '/images/demo/heating-pipes.webp', alt: 'Exemple fictif : distribution des tuyaux de chauffage' }],
     title:
       'Température irrégulière dans les salles du groupe scolaire malgré le réglage habituel du chauffage',
@@ -38,6 +42,7 @@ export const DEMO_INCIDENTS: readonly Incident[] = [
   },
   {
     id: 'INC-2026-048',
+    reportedBy: DEMO_AGENTS[1].name,
     title: 'Vibration du plateau de coupe',
     equipmentId: 'EQ-OUT-0001',
     priority: 'high',
@@ -46,6 +51,7 @@ export const DEMO_INCIDENTS: readonly Incident[] = [
   },
   {
     id: 'INC-2026-049',
+    reportedBy: DEMO_AGENTS[0].name,
     title: 'Sangle du souffleur usée',
     description: 'Le bord de la sangle est effiloché au niveau de la fixation.',
     equipmentId: 'EQ-OUT-0002',
@@ -55,6 +61,7 @@ export const DEMO_INCIDENTS: readonly Incident[] = [
   },
   {
     id: 'INC-2026-050',
+    reportedBy: DEMO_AGENTS[2].name,
     photos: [{ src: '/images/demo/hose-joint.webp', alt: 'Exemple fictif : raccord du flexible et gouttes au sol' }],
     title: 'Fuite au raccord du flexible',
     description:

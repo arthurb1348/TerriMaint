@@ -229,6 +229,7 @@ export class IncidentDeclaration {
     const { place, ...values } = this.form.getRawValue();
     const incident = this.data.createIncident({
       ...values,
+      space: this.space,
       ...(this.placeMode ? { place } : { equipmentId: this.equipment()!.id }),
       photos: this.media.photos(),
       coordinates: this.location.value(),

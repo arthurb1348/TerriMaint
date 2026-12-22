@@ -30,6 +30,12 @@
           <time [attr.datetime]="item.reportedOn">{{ item.reportedOn | date: 'dd/MM/yyyy' }}</time>
         </dd>
       </div>
+      @if (isResponsible) {
+        <div>
+          <dt>Signalé par</dt>
+          <dd>{{ item.reportedBy }}</dd>
+        </div>
+      }
     </dl>
     <section aria-labelledby="example-photos-title">
       <h2 id="example-photos-title">Photos</h2>

@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | 0:00–0:40 | Agent → Matériel → Tondeuse autoportée (`EQ-OUT-0001`). | La recherche et le QR conduisent à la fiche. Une référence identifie le matériel, sans accorder de droit. |
 | 0:40–1:35 | Faire un signalement → « Lame à contrôler » → Haute → Vérifier le signalement → Envoyer le signalement → Accueil. | Le titre apparaît dans les deux derniers signalements. Le récapitulatif permet une correction. Un lieu écrit suffit pour un incident sans équipement. |
-| 1:35–2:10 | Élargir la vue. Changer d’espace → Espace Responsable → cliquer sur « Lame à contrôler » ou le rechercher dans Signalements. | Les écrans lisent le même état en mémoire. Un signalement urgent peut apparaître avant celui-ci dans le tableau de bord. |
+| 1:35–2:10 | Élargir la vue. Changer d’espace → Espace Responsable → cliquer sur « Lame à contrôler » ou le rechercher dans Signalements. | Montrer « Signalé par Camille Durand ». Le déclarant reste le même quel que soit l’agent affecté. Une urgence peut apparaître avant ce signalement. |
 | 2:10–3:10 | Programmer une intervention → « Contrôler la lame » → Camille Durand → date du jour → Vérifier l’intervention → Programmer l’intervention. | La date est locale. La tâche est Planifiée et le signalement reste Ouvert. |
 | 3:10–3:45 | Espace Agent → Interventions → repérer « Contrôler la lame ». | Camille retrouve sa tâche. Le démarrage d’une intervention planifiée reste à développer. |
 | 3:45–4:35 | Annoncer le changement d’exemple. Ouvrir « Vérification du plateau de coupe » (`INT-2026-035`) → Intervention terminée → Voir le signalement. | Exemple déjà En cours et affecté à Camille. Le signalement « Vibration du plateau de coupe » (`INC-2026-048`) reste En cours. |

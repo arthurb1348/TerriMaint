@@ -99,9 +99,12 @@ for (const space of ['agent', 'responsable'] as const) {
       .getByRole('combobox', { name: 'Statut du signalement', exact: true })
       .selectOption('open');
     await expect(main.locator('tbody tr')).toHaveCount(1);
+    const reporter = space === 'agent' ? 'Camille Durand' : 'Responsable (démo)';
+    await expect(main.locator('tbody tr')).toContainText('Signalé par ' + reporter);
     await main.locator('tbody a').click();
     await expect(main.getByRole('heading', { level: 1 })).toHaveText(incidentTitle);
     const responsibleIncidentUrl = page.url();
+    await expect(main.locator('.metadata')).toContainText(reporter);
     await expect(main.locator('.photo-gallery img')).toHaveAttribute('src', preparedUrl!);
     await expect
       .poll(() =>

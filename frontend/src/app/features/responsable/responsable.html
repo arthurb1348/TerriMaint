@@ -41,7 +41,7 @@
                   <span class="badge">{{ incidentStatuses[item.status] }}</span>
                 </div>
                 <span
-                  >Signalé le
+                  >Signalé par {{ item.reportedBy }} le
                   <time [attr.datetime]="item.reportedOn">{{
                     item.reportedOn | date: 'dd/MM/yyyy'
                   }}</time></span
