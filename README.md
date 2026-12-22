@@ -79,6 +79,18 @@ frontend. Playwright démarre Angular et simule la santé HTTP dans Chromium.
 La [CI Responsive](docs/responsive-ci.md) sépare deux lots et regroupe leurs rapports.
 Le [plan de vérification](docs/stabilization-review.md) distingue simulations et essais réels.
 
+### Mesurer la couverture du frontend
+
+Dans `frontend/`, après `npm ci`, lancer `npm run test:coverage`. Cette commande
+exécute les tests Vitest avec V8 et écrit le rapport dans `coverage/terrimaint/`.
+Ouvrir `index.html` pour explorer les fichiers ou lire `coverage-summary.json`
+pour les totaux. Ces fichiers restent locaux.
+
+La mesure porte sur le TypeScript de `src/app/`, hors tests et déclarations de types.
+Elle exclut les parcours Playwright et le backend. Une ligne exécutée peut contenir
+deux choix dont un seul a été testé. Comparer les lignes et les branches pour repérer
+les cas à examiner. La commande habituelle `npm test` et la CI restent inchangées.
+
 ## Documentation et contribution
 
 | Pour comprendre… | Lire |
