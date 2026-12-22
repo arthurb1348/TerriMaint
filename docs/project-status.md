@@ -1,5 +1,14 @@
 # Bilan du projet TerriMaint
 
+## Auteur du signalement en démo — #140, proposé le 22 décembre 2026
+
+Sur la base de `main` (`e4a1304`), la correction affiche « Signalé par » dans les
+cartes du tableau de bord, la liste et la fiche Responsable. À l’envoi, `DemoData`
+conserve le nom de l’agent présenté ou « Responsable (démo) » selon l’espace de saisie.
+Les six exemples utilisent des agents fictifs. L’auteur reste le même après affectation
+ou clôture. L’identité est simulée dans l’onglet. Pour le MVP connecté, le serveur
+devra déterminer l’auteur à partir du compte authentifié.
+
 ## État de la démonstration au 21 décembre 2026
 
 La [PR #109](https://github.com/arthurb1348/TerriMaint/pull/109) a intégré les finitions

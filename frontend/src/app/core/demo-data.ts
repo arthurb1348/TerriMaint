@@ -16,6 +16,7 @@ import { PRESENTED_AGENT } from './presented-agent';
 import { DemoImageSource } from '../shared/demo-image/demo-image';
 
 interface IncidentDraft {
+  readonly space: 'agent' | 'responsable';
   readonly audioNote?: IncidentAudioNote;
   readonly coordinates?: IncidentCoordinates;
   readonly equipmentId?: string;
@@ -140,6 +141,8 @@ export class DemoData {
       risk: draft.risk,
       status: 'open',
       reportedOn: localToday(),
+      // La démo fige l’auteur à l’envoi, indépendamment des futures affectations.
+      reportedBy: draft.space === 'agent' ? PRESENTED_AGENT.name : 'Responsable (démo)',
       coordinates: draft.coordinates,
       audioNote: draft.audioNote,
       photos: draft.photos.map(({ src, alt }) => ({ src, alt })),

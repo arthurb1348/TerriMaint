@@ -61,6 +61,10 @@ describe('Liste locale des signalements', () => {
         `/${space}/incidents/INC-2026-045`,
       );
       expect(rows()[0].textContent).toContain('Débroussailleuse n°3');
+      for (const [index, row] of rows().entries()) {
+        const author = 'Signalé par ' + DEMO_INCIDENTS[index].reportedBy;
+        expect(row.textContent?.includes(author)).toBe(space === 'responsable');
+      }
       expect(rows()[0].textContent).toContain('Basse');
       expect(rows()[0].textContent).toContain('Ouvert');
       expect(rows()[0].querySelector('time')?.getAttribute('datetime')).toBe('2026-10-28');

@@ -83,6 +83,9 @@
               <a [routerLink]="[row.incident.id]" [queryParams]="query()">
                 <span class="reference">{{ row.incident.id }}</span>
                 {{ row.incident.title }}
+                @if (isResponsible) {
+                  <span class="reference">Signalé par {{ row.incident.reportedBy }}</span>
+                }
               </a>
             </th>
             <td role="cell">

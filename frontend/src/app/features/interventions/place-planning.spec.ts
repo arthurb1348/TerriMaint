@@ -30,6 +30,7 @@ describe('Programmation sur le lieu du signalement', () => {
   const content = () => harness.routeNativeElement!;
   const create = () =>
     data.createIncident({
+      space: 'agent',
       place,
       title: 'Barrière',
       description: '',

@@ -7,6 +7,7 @@ import { DemoData } from './demo-data';
 
 const incidentDraft = (changes: Partial<Parameters<DemoData['createIncident']>[0]> = {}) => ({
   equipmentId: 'EQ-OUT-0001',
+  space: 'agent' as const,
   title: 'Moteur à contrôler',
   description: '',
   priority: 'high',
@@ -252,6 +253,7 @@ describe('Données partagées pendant la vie de l’application', () => {
     expect(incident).toMatchObject({
       status: 'open',
       reportedOn: '2026-11-06',
+      reportedBy: 'Camille Durand',
       equipmentId: 'EQ-OUT-0001',
       risk: true,
     });

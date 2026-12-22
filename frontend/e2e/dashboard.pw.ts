@@ -112,6 +112,9 @@ test('Déclarer urgent, programmer puis clôturer actualise les compteurs dans l
       .getByRole('link')
       .first(),
   ).toContainText('Urgence du tableau de bord');
+  await expect(main.getByRole('link', { name: /Urgence du tableau de bord/ })).toContainText(
+    'Signalé par Responsable (démo)',
+  );
   await main
     .locator('.indicators')
     .getByRole('link', { name: /^Signalements urgents/ })
@@ -154,6 +157,7 @@ test('Déclarer urgent, programmer puis clôturer actualise les compteurs dans l
     .getByRole('button', { name: 'Clôturer le signalement', exact: true })
     .click();
   await expect(main.locator('.metadata')).toContainText('Clôturé');
+  await expect(main.locator('.metadata')).toContainText('Responsable (démo)');
   await dashboard(page);
   await counts(page, [2, 1, 3]);
   await expect(

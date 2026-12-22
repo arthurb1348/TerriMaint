@@ -17,6 +17,7 @@ interface IncidentDetails {
   readonly status: keyof typeof INCIDENT_STATUSES;
   // Date calendaire sans heure : forcer UTC dans le rendu pourrait afficher la veille.
   readonly reportedOn: string;
+  readonly reportedBy: string;
   readonly risk?: boolean;
   readonly audioNote?: IncidentAudioNote;
   readonly coordinates?: IncidentCoordinates;

@@ -63,6 +63,7 @@ describe('Tableau de bord Responsable', () => {
     await harness.navigateByUrl('/responsable', Responsable);
     expect(counts()).toEqual([2, 1, 2]);
     const incident = data.createIncident({
+      space: 'agent',
       equipmentId: 'EQ-OUT-0001',
       title: 'Urgence nouvelle',
       description: '',
@@ -101,6 +102,7 @@ describe('Tableau de bord Responsable', () => {
       '/responsable/incidents?priority=urgent&status=not-closed',
     );
     data.createIncident({
+      space: 'agent',
       equipmentId: 'EQ-OUT-0001', title: 'Nouvelle urgence', description: '',
       priority: 'urgent', risk: false, photos: [],
     });
